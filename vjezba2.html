@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <title>vjezba 2</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="" />
+  <link rel="icon" href="favicon.png">
+</head>
+
+<style>
+    .container{
+        display: flex;
+        gap: 1000px;
+    }
+    .upis{
+        display:inline-block;
+        border: 2px solid black;
+        padding: 20px;
+    }
+    .lista{
+        display:inline-block;
+        border: 2px solid black;
+        padding: 20px;
+    }
+</style>
+
+<body>
+  
+    <h2>Dodavanje u košaricu</h2>
+<div class="container">
+    <div class="upis">
+    <label>Upiši proizvod</label><br>
+    <input id="naziv" type="text" placeholder="Naziv proizvoda"><br><br>
+    <label>Upiši količinu</label><br>
+    <input id="kolicina" type="number" placeholder="Količina"><br><br>
+    <button id="btn">Dodaj u košaricu</button>
+</div>
+
+<div class="lista">
+<div id="lista">Dodani proizvodi:</div>
+</div>
+</div>
+<h3>Ukupan broj stavki: <span id="ukupno">0</span></h3>
+    <script>
+
+    let nazivProizvoda = "";
+    let kolicinaProizvoda = "";
+    let kosarica = [];
+
+    const nazivUpis = document.getElementById("naziv");
+    const kolicinaUpis = document.getElementById("kolicina");
+    const dodajBtn = document.getElementById("btn");
+    const ukupno = document.getElementById("ukupno");
+
+    nazivUpis.addEventListener("input", (event) =>{
+        nazivProizvoda=event.target.value;
+    })
+   
+    kolicinaUpis.addEventListener("input", (event) =>{
+        kolicinaProizvoda=event.target.value;
+    })
+
+    dodajBtn.addEventListener("click", () => {
+
+        kosarica.push({ naziv: nazivProizvoda, kolicina: kolicinaProizvoda });
+
+        ukupno.textContent = kosarica.length;
+
+        lista.innerHTML += "<div>"+"Naziv: "+ nazivProizvoda + ", količina: " + kolicinaProizvoda + "</div>";
+        
+       nazivUpis.value="";
+       kolicinaUpis.value="";
+    });
+</script>
+
+</body>
+</html>
